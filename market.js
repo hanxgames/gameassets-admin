@@ -14,6 +14,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const SITE = 'https://gameassets.tr';
 const STATUS = { active: 'Aktif', restricted: 'Kısıtlı', suspended: 'Askıda', banned: 'Yasaklı' };
+const ROLES = { creator: 'Asset üreticisi', developer: 'Oyun geliştiricisi', both: 'İkisi de', player: 'Oyuncu' };
 const CATS = { '3d': '3D', '2d': '2D', ui: 'UI', audio: 'Ses', vfx: 'VFX', shaders: 'Shader', fonts: 'Font', tools: 'Araç' };
 
 const $ = (id) => document.getElementById(id);
@@ -66,6 +67,25 @@ async function load() {
   renderCreators();
   renderPacks();
   loadComments();
+  loadUsers();
+}
+
+async function loadUsers() {
+  const snap = await getDocs(collection(db, 'users')).catch(() => null);
+  const docs = snap ? snap.docs.map((d) => ({ id: d.id, ...d.data() })) : [];
+  docs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  const count = (r) => docs.filter((u) => u.role === r).length;
+  $('us-summary').textContent = docs.length
+    ? `${docs.length} üye: ${Object.entries(ROLES).map(([k, v]) => `${v} ${count(k)}`).join(', ')}.`
+    : '';
+  if (!docs.length) return $('us-rows').replaceChildren(el('tr', {}, el('td', { colspan: '4', class: 'small', text: 'Henüz üye yok.' })));
+  const creatorIds = new Set(creators.map((c) => c.id));
+  $('us-rows').replaceChildren(...docs.slice(0, 200).map((u) => el('tr', {},
+    el('td', { text: ROLES[u.role] || u.role || '' }),
+    el('td', { text: u.studio || '' }),
+    el('td', { text: creatorIds.has(u.id) ? 'Var' : '' }),
+    el('td', { class: 'small', text: u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString('tr-TR') : '' }),
+  )));
 }
 
 async function loadComments() {
