@@ -2,7 +2,7 @@
 // Admin rights come from /admins/{email} in Firestore and are enforced by the security rules.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js';
-import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, getDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
+import { getFirestore, collection, getDocs, doc, updateDoc, deleteDoc, getDoc, serverTimestamp, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyAwUeXOD28AO9HD6YShosP6CDRO1sSOJpE',
@@ -65,6 +65,29 @@ async function load() {
   renderStats();
   renderCreators();
   renderPacks();
+  loadComments();
+}
+
+async function loadComments() {
+  const snap = await getDocs(query(collection(db, 'comments'), orderBy('createdAt', 'desc'), limit(100))).catch(() => null);
+  const docs = snap ? snap.docs : [];
+  if (!docs.length) return $('cm-rows').replaceChildren(el('tr', {}, el('td', { colspan: '4', class: 'small', text: 'Henüz yorum yok.' })));
+  $('cm-rows').replaceChildren(...docs.map((d) => {
+    const c = d.data();
+    const del = el('button', { class: 'btn btn--sm', type: 'button', text: 'Sil' });
+    del.addEventListener('click', async () => {
+      if (!confirm('Bu yorum silinsin mi?')) return;
+      del.disabled = true;
+      try { await deleteDoc(d.ref); loadComments(); } catch (e) { note(`Silinemedi: ${e.code || e.message}`); del.disabled = false; }
+    });
+    const when = c.createdAt?.toDate ? c.createdAt.toDate().toLocaleString('tr-TR') : '';
+    return el('tr', {},
+      el('td', {}, el('strong', { text: c.name || 'Üye' }), el('div', { class: 'small', text: String(c.text || '').slice(0, 300) })),
+      el('td', {}, el('a', { href: `${SITE}/assets/${c.slug}/#comments`, target: '_blank', rel: 'noopener', text: c.slug })),
+      el('td', { class: 'small', text: when }),
+      el('td', {}, del),
+    );
+  }));
 }
 
 function renderStats() {
