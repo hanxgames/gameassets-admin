@@ -81,9 +81,9 @@
       <!-- Genel -->
       <section class="tabpanel" role="tabpanel" id="p-genel" aria-labelledby="tab-genel">
         <dl class="stats" id="stats">
-          <div><dt>Sitedeki paket</dt><dd id="s-packs">…</dd></div>
+          <div><dt>HanX paketi</dt><dd id="s-packs">…</dd></div>
           <div><dt>Bundle</dt><dd id="s-bundles">…</dd></div>
-          <div><dt>Gizli paket</dt><dd id="s-hidden">…</dd></div>
+          <div><dt>Gizli HanX paketi</dt><dd id="s-hidden">…</dd></div>
           <div><dt>Son itch.io senkronu</dt><dd id="s-synced">…</dd></div>
         </dl>
         <p class="notice" id="new-on-itch" hidden></p>
@@ -102,6 +102,7 @@
             <li><a href="https://search.google.com/search-console?resource_id=sc-domain%3Agameassets.tr" target="_blank" rel="noopener">Google Search Console</a></li>
             <li><a href="https://www.bing.com/webmasters/home?siteUrl=https://gameassets.tr/" target="_blank" rel="noopener">Bing Webmaster</a></li>
             <li><a href="https://itch.io/dashboard" target="_blank" rel="noopener">itch.io paneli</a></li>
+            <li><a href="https://console.firebase.google.com/project/gameassets-tr/overview" target="_blank" rel="noopener">Firebase</a></li>
             <li><a href="https://github.com/hanxgames/gameassets.tr/actions" target="_blank" rel="noopener">GitHub Actions</a></li>
             <li><a href="https://www.bilhost.com/panel/index.php?m=bilhostdns" target="_blank" rel="noopener">Bilhost DNS</a></li>
           </ul>
@@ -174,17 +175,14 @@
         <form class="card-form" id="featured-form">
           <h2>Öne çıkanlar.</h2>
           <div class="field">
-            <label for="f-hero">Büyük görseldeki paket</label>
+            <label for="f-hero">Haftanın asseti (yedek seçim)</label>
             <select id="f-hero"></select>
-            <p class="small">Ana sayfanın sağındaki büyük sahne bu paketin ilk ekran görüntüsü olur.</p>
-          </div>
-          <div class="field">
-            <label for="f-bundle">Fiyat damgasındaki bundle</label>
-            <select id="f-bundle"></select>
+            <p class="small">Ana sayfadaki "Haftanın asseti" son 7 günde en çok görüntülenen paket olur. Henüz görüntülenme yoksa bu paket gösterilir. Haftanın üreticisini Pazar yeri sekmesinden seçersin.</p>
           </div>
           <fieldset class="field">
-            <legend>Ana sayfadaki paket şeridi</legend>
-            <label class="check"><input type="radio" name="rail-mode" value="newest" id="f-rail-newest" /> En yeni 8 paket (otomatik)</label>
+            <legend>Popüler şeridi (yedek seçim)</legend>
+            <p class="small">Görüntülenme verisi oluşunca Popüler şeridi kendiliğinden sıralanır. O zamana kadar burada seçtiklerin başta durur.</p>
+            <label class="check"><input type="radio" name="rail-mode" value="newest" id="f-rail-newest" /> En yeni paketler (otomatik)</label>
             <label class="check"><input type="radio" name="rail-mode" value="picked" id="f-rail-picked" /> Kendi seçimim (en fazla 8, tıklama sırasıyla)</label>
             <div class="pick-grid" id="f-rail-list" hidden></div>
           </fieldset>

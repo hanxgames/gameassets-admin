@@ -256,7 +256,6 @@ let railPick = [];
 function renderFeatured() {
   const packs = visibleAssets();
   $('f-hero').replaceChildren(...packs.map((a) => el('option', { value: a.slug, text: a.title, selected: a.slug === featured.heroPack })));
-  $('f-bundle').replaceChildren(...catalog.bundles.map((b) => el('option', { value: b.id, text: `${b.title} (${b.bundlePrice})`, selected: b.id === featured.heroBundle })));
   railPick = (featured.rail || []).filter((s) => packs.some((a) => a.slug === s));
   $(railPick.length ? 'f-rail-picked' : 'f-rail-newest').checked = true;
   renderRailList();
@@ -289,7 +288,7 @@ $('featured-form').addEventListener('submit', async (e) => {
   btn.disabled = true;
   $('featured-note').textContent = 'Kaydediliyor…';
   try {
-    const next = { heroPack: $('f-hero').value, heroBundle: $('f-bundle').value, rail: $('f-rail-picked').checked ? railPick.slice(0, 8) : [] };
+    const next = { heroPack: $('f-hero').value, heroBundle: featured.heroBundle, rail: $('f-rail-picked').checked ? railPick.slice(0, 8) : [] };
     if ($('f-rail-picked').checked && !next.rail.length) throw new Error('Kendi seçimin için en az bir paket seç.');
     await writeJson('src/data/featured.json', next, 'admin: update home page picks');
     featured = next;
