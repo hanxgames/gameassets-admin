@@ -1,4 +1,4 @@
-// HanX Assets admin panel: a static page that talks to the GitHub REST API with a
+// Game Assets admin panel: a static page that talks to the GitHub REST API with a
 // fine-grained personal access token kept in this browser's localStorage.
 const OWNER = 'hanxgames';
 const REPO = 'gameassets.tr';
@@ -77,7 +77,7 @@ function show(view) {
   $('view-login').hidden = view !== 'login';
   $('view-dash').hidden = view !== 'dash';
 }
-const TABS = ['genel', 'paketler', 'anasayfa', 'paylas', 'bakim'];
+const TABS = ['genel', 'pazar', 'paketler', 'anasayfa', 'paylas', 'bakim'];
 function selectTab(name, focus = false) {
   if (!TABS.includes(name)) name = 'genel';
   for (const t of TABS) {
@@ -559,7 +559,7 @@ const CONCLUSION = { success: 'Başarılı', failure: 'Hata', cancelled: 'İptal
 function runLabel(r) {
   if (r.event === 'workflow_dispatch') {
     const bot = /github-actions/i.test(r.triggering_actor?.login || '');
-    return bot ? 'Otomatik itch.io senkronu' : `Panel (${r.triggering_actor?.login || 'elle'})`;
+    return bot ? 'Otomatik (zamanlayıcı)' : `Panel (${r.triggering_actor?.login || 'elle'})`;
   }
   return (r.display_title || '').split('\n')[0];
 }

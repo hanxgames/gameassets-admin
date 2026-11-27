@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="referrer" content="no-referrer" />
   <meta name="description" content="gameassets.tr yönetim paneli." />
-  <title>HanX Assets yönetim</title>
+  <title>Game Assets yönetim</title>
   <link rel="icon" href="https://gameassets.tr/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
 <body>
   <header class="bar">
     <div class="container bar-inner">
-      <a class="wordmark" href="./">HanX <b>Assets</b></a>
+      <a class="wordmark" href="./">Game <b>Assets</b></a>
       <span class="bar-label">Yönetim</span>
       <div class="bar-user" id="bar-user" hidden>
         <span id="user-avatar"></span>
@@ -71,7 +71,8 @@
 
       <nav class="tabs" role="tablist" aria-label="Panel bölümleri">
         <button class="tab" role="tab" type="button" id="tab-genel" aria-controls="p-genel" aria-selected="true">Genel</button>
-        <button class="tab" role="tab" type="button" id="tab-paketler" aria-controls="p-paketler" aria-selected="false">Paketler</button>
+        <button class="tab" role="tab" type="button" id="tab-pazar" aria-controls="p-pazar" aria-selected="false">Pazar yeri</button>
+        <button class="tab" role="tab" type="button" id="tab-paketler" aria-controls="p-paketler" aria-selected="false">HanX paketleri</button>
         <button class="tab" role="tab" type="button" id="tab-anasayfa" aria-controls="p-anasayfa" aria-selected="false">Ana sayfa</button>
         <button class="tab" role="tab" type="button" id="tab-paylas" aria-controls="p-paylas" aria-selected="false">Paylaş</button>
         <button class="tab" role="tab" type="button" id="tab-bakim" aria-controls="p-bakim" aria-selected="false">Bakım</button>
@@ -105,6 +106,43 @@
             <li><a href="https://www.bilhost.com/panel/index.php?m=bilhostdns" target="_blank" rel="noopener">Bilhost DNS</a></li>
           </ul>
         </section>
+      </section>
+
+      <!-- Pazar yeri -->
+      <section class="tabpanel" role="tabpanel" id="p-pazar" aria-labelledby="tab-pazar" hidden>
+        <div class="block-head">
+          <h2>Pazar yeri.</h2>
+          <p class="row"><span class="small" id="fb-user"></span> <button class="btn btn--sm btn--primary" type="button" id="fb-signin">Google ile giriş</button> <button class="btn btn--sm" type="button" id="fb-signout" hidden>Çıkış</button></p>
+        </div>
+        <p class="small" id="fb-note">Üretici ve paket moderasyonu için yönetici Google hesabınla (hanxdestek veya oguzhanilhan20000) giriş yap. Değişiklikler birkaç dakika içinde siteye yansır.</p>
+        <div id="fb-body" hidden>
+          <dl class="stats" id="mk-stats"></dl>
+          <section class="block">
+            <div class="block-head">
+              <h3>Üreticiler</h3>
+              <label class="search"><span class="visually-hidden">Üretici ara</span><input id="cr-filter" type="search" placeholder="Üretici ara…" /></label>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th scope="col">Üretici</th><th scope="col">Mağaza</th><th scope="col">Paket</th><th scope="col">Durum</th><th scope="col">Öne çıkar</th></tr></thead>
+                <tbody id="cr-rows"><tr><td colspan="5" class="small">Yükleniyor…</td></tr></tbody>
+              </table>
+            </div>
+            <p class="small">Kısıtlı: paket ekleyemez/düzenleyemez, mevcutlar yayında kalır. Askıda: paketleri gizlenir. Yasaklı: paketleri gizlenir ve hesabı devre dışı kalır.</p>
+          </section>
+          <section class="block">
+            <div class="block-head">
+              <h3>Üretici paketleri</h3>
+              <label class="search"><span class="visually-hidden">Paket ara</span><input id="mp-filter" type="search" placeholder="Paket veya üretici ara…" /></label>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th scope="col">Paket</th><th scope="col">Üretici</th><th scope="col">Görüntülenme</th><th scope="col">Tıklama</th><th scope="col">Durum</th><th scope="col"><span class="visually-hidden">İşlem</span></th></tr></thead>
+                <tbody id="mp-rows"><tr><td colspan="6" class="small">Yükleniyor…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       </section>
 
       <!-- Paketler -->
@@ -249,5 +287,6 @@
 
   <noscript><p class="container">Panel için JavaScript gerekir.</p></noscript>
   <script type="module" src="app.js"></script>
+  <script type="module" src="market.js"></script>
 </body>
 </html>
