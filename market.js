@@ -15,7 +15,7 @@ const db = getFirestore(app);
 const SITE = 'https://gameassets.tr';
 const STATUS = { active: 'Aktif', restricted: 'Kısıtlı', suspended: 'Askıda', banned: 'Yasaklı' };
 const ROLES = { creator: 'Asset üreticisi', developer: 'Oyun geliştiricisi', both: 'İkisi de', player: 'Oyuncu' };
-const CATS = { '3d': '3D', '2d': '2D', ui: 'UI', audio: 'Ses', vfx: 'VFX', shaders: 'Shader', fonts: 'Font', tools: 'Araç' };
+const CATS = { '3d': '3D', '2d': '2D', ui: 'UI', audio: 'Ses', vfx: 'VFX', shaders: 'Shader', fonts: 'Font', tools: 'Araç', games: 'Oyun' };
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
